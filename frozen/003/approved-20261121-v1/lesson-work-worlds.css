@@ -1,0 +1,40 @@
+/* Shared quality, different places and activity props. No frozen route imports. */
+#lessonWork.world-designed{background-size:100% auto;background-position:center top;background-repeat:no-repeat;background-color:#f7e6c9;justify-content:flex-start;padding-top:clamp(140px,19vw,260px);--scene-accent:#427d68}
+.world-designed .work-guide{margin-top:0;min-height:105px;max-width:75%;position:relative;z-index:2}
+.world-designed .work-guide img{height:125px;width:105px}
+.world-designed .work-guide p{font-size:clamp(18px,2.2vw,26px);box-shadow:0 5px 12px #503a2922;border-color:var(--scene-accent)}
+.world-designed .work-play-surface{position:relative;background:#fff9edf5;border:4px solid #b58c63;box-shadow:0 10px 0 #785438,0 17px 25px #49372e33;min-height:300px;margin-bottom:18px;border-radius:28px;padding:18px}
+.world-designed[data-frame=garden] .work-play-surface{border-color:#799879;border-radius:44px 24px 44px 24px;box-shadow:0 9px 0 #526d54,0 17px 25px #49372e33}
+.world-designed[data-frame=gallery] .work-play-surface,.world-designed[data-frame=library] .work-play-surface{border:9px double #a77b46;border-radius:12px;background:#fffaf1fa}
+.world-designed[data-frame=night],.world-designed[data-frame=cave]{background-color:#dce3ee}
+.world-designed[data-frame=night] .work-play-surface,.world-designed[data-frame=cave] .work-play-surface{border-color:#8b8bb1;box-shadow:0 9px 0 #5d6088,0 17px 25px #30375833}
+.world-designed[data-frame=station] .work-play-surface{border-color:#56898c;border-radius:36px;box-shadow:0 9px 0 #376268,0 17px 25px #49372e33}
+.world-designed[data-frame=stage] .work-play-surface{border-color:#b8787e;box-shadow:0 9px 0 #87505d,0 17px 25px #49372e33}
+.world-designed #begin{background:var(--scene-accent)!important;color:white!important;padding:15px 30px;border:2px solid #ffffffaa;border-radius:28px;box-shadow:0 5px 0 #49372e88;margin:16px auto}
+.world-designed .world-sign{position:absolute;transform:translate(-50%,-50%);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#49372e}
+.world-designed .world-sign .work-brand{position:static!important;transform:none;width:78%!important;height:65%!important;object-fit:contain;mix-blend-mode:multiply;z-index:auto;clip-path:circle(49%)}
+.world-sign strong{font-size:var(--sign-font);line-height:1.25;white-space:nowrap;letter-spacing:-.06em;text-shadow:0 1px #fff8}
+.world-sign.hanging{background:#f6e4be;border:7px solid #97623a;border-radius:50%;box-shadow:inset 0 0 0 3px #d4aa76,3px 7px 8px #2a1d2633}
+.world-sign.hanging:before{content:'';position:absolute;width:38%;height:35px;top:-38px;border-left:3px solid #82643d;border-right:3px solid #82643d}
+.world-welcome{display:flex;align-items:center;justify-content:center;gap:20px;min-height:180px}
+.world-welcome>img{width:clamp(110px,18vw,200px);height:200px;object-fit:contain;filter:drop-shadow(0 8px 6px #49372e22)}
+.world-welcome-prop{width:min(65%,580px);max-height:220px;overflow:hidden;pointer-events:none}
+.world-welcome-prop .tc-art{min-height:0}.world-welcome-prop svg{max-height:210px;max-width:100%}
+.world-designed[data-ui=piece-tray] .puzzle-slots,.world-designed[data-ui=color-tray] .work-paint-colors{background:#ead6b7;border-radius:18px;padding:12px;box-shadow:inset 0 3px 5px #68492e22}
+.world-designed[data-ui=card-table] .music-cards{padding:14px;background:#dce9df;border-radius:26px}
+.world-designed[data-ui=listening-stage] .music-path{padding:12px;border-bottom:5px solid var(--scene-accent);border-radius:22px;background:#faf3dd}
+@media(max-width:800px) and (min-height:600px){#lessonWork.world-designed{padding-top:180px}.world-designed .work-guide{max-width:100%}.world-designed .work-play-surface{padding:14px}.world-welcome{gap:8px}}
+@media(max-height:550px){#lessonWork.world-designed{padding-top:75px}.world-designed .work-guide{min-height:65px;width:65%}.world-designed .work-guide img{height:70px;width:65px}.world-designed .work-guide p{padding:8px;font-size:17px}.world-designed .work-play-surface{min-height:180px;padding:12px}.world-welcome{min-height:105px}.world-welcome>img{height:105px;width:100px}.world-welcome-prop{max-height:125px}.world-welcome-prop svg{max-height:120px}.world-designed .world-sign{max-width:155px;max-height:155px}.world-designed #begin{padding:9px 20px;margin:8px auto}}
+
+/* Blend the whole plaque content so the exact logo white canvas disappears. */
+.world-sign.inset{mix-blend-mode:multiply}
+.world-logo-ink{position:relative;display:block;width:94%;height:70%;overflow:hidden;flex-shrink:0}
+.world-designed .world-logo-ink .work-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:158%!important;height:auto!important;max-width:none;clip-path:none}
+.world-sign strong{font-family:system-ui,sans-serif;font-weight:800}
+.world-designed #begin{opacity:1}
+.world-welcome-prop .tc-beats,.world-welcome-prop .tc-caption{display:none}
+.world-designed .work-tools{left:12px;right:auto}
+.world-welcome-prop .tc-beat-row,.world-welcome-prop .tc-beat-caption{display:none}
+.world-welcome-prop{height:220px;display:flex;align-items:center;justify-content:center}
+.world-welcome-prop .lg-hand{position:static!important;top:auto!important;left:auto!important;transform:none!important;width:auto!important;height:200px!important;max-height:100%}
+@media(max-height:550px){.world-welcome-prop{height:125px}.world-welcome-prop .lg-hand{height:120px!important}}

@@ -1,0 +1,25 @@
+.month-activity{padding:clamp(8px,2vh,20px);gap:clamp(8px,2vh,18px)}
+.month-activity .lg-hand{position:static;transform:none;width:min(85%,360px);height:clamp(180px,32vh,310px);pointer-events:auto}
+.month-activity [data-lg-finger]{cursor:pointer;pointer-events:auto}
+.month-activity .lg-keyboard{width:min(90%,680px);margin:12px auto;height:clamp(136px,28vh,240px)}
+.month-activity button.lg-black{pointer-events:auto;cursor:pointer;min-width:0;padding:0}
+#lessonWork .month-activity .lg-keyboard button.month-lit{background:#ffce60;box-shadow:0 0 15px #ffc859}
+#lessonWork .month-activity .month-lit circle{fill:#ffce60;stroke:#a36529;stroke-width:5}
+.month-left{text-align:center}
+.month-left .l6-finger-picture .lg-hand{position:static;transform:none;width:min(300px,76vw);height:clamp(145px,26vh,260px)}
+.month-left .l6-choice-row{display:flex;gap:12px;justify-content:center}
+.month-left .l6-choice-row span{display:block;font-size:.68em}
+#lessonWork .month-left .l6-choice-row button{min-width:clamp(72px,12vw,120px);min-height:clamp(60px,9vh,80px);font-size:clamp(22px,3.5vw,36px);font-weight:800}
+.month-left .l6-show-finger circle{stroke:#e7b031;stroke-width:8}
+.month-left .month-hand-keys{position:relative;width:min(600px,94%);margin:1rem auto 0;padding-bottom:9%;pointer-events:auto}
+#lessonWork .month-left .lg-keyboard{width:100%;height:clamp(132px,23vh,202px);margin:0}
+.month-left .month-hand-keys .lg-hand{position:absolute;width:62%;height:auto;top:5%;left:0;transform:none;pointer-events:none}
+.month-left .month-hand-keys .lg-hand[hidden]{display:none}
+.month-left .month-target{font-weight:bold;text-align:center}
+#lessonWork .month-hand-keys{width:min(92%,47vh,490px);aspect-ratio:1.46;margin:1em auto .2em;padding:0}
+#lessonWork .month-hand-keys .lg-keyboard{position:absolute;inset:0 0 auto;height:61%;overflow:visible}
+#lessonWork .month-hand-keys .lg-white>span{position:absolute;top:-1.25em;bottom:auto;left:0;right:0;font-weight:800}
+#lessonWork .month-hand-keys .lg-hand{top:6%;bottom:auto}
+.month-left .l6-choice-row button:enabled{animation:finger-choice-light 1.8s ease-in-out infinite}
+#playArea>.lesson-five .l5-instrument{width:min(100%,65vh);margin:auto}
+@media(prefers-reduced-motion:reduce){.month-left .l6-choice-row button:enabled{animation:none}}

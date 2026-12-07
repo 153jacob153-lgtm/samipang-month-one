@@ -1,0 +1,41 @@
+#lessonWork.lesson-five{padding-top:20px!important}
+.lesson-five .world-sign{width:clamp(100px,15vw,190px)!important;height:clamp(100px,15vw,190px)!important;top:12px!important;left:auto!important;right:4vw;transform:none!important;z-index:1}
+.lesson-five .work-guide{min-height:clamp(160px,17vw,210px)!important;width:76%;max-width:76%;margin-top:0}
+.lesson-five .work-play-surface{z-index:2}
+.lesson-five .l5-paint{max-width:1000px;margin:auto}
+.lesson-five .l5-palette{display:flex;justify-content:center;gap:18px;margin:8px 0 16px}
+.lesson-five .l5-palette button{border:4px solid #f0449d!important;background:#fff0f8!important}
+.lesson-five .l5-palette button[data-color="1"]{border-color:#3489e8!important;background:#edf7ff!important}
+.lesson-five .l5-palette button:disabled{opacity:.45}
+.lesson-five .l5-palette .selected{box-shadow:0 0 0 5px #ffe087}
+.lesson-five .l5-instrument{display:block;width:100%;height:auto;touch-action:none;user-select:none;overflow:visible}
+.lesson-five [data-paint-instruction]{font-weight:700;font-size:clamp(18px,2vw,26px)}
+.lesson-five [data-progress]{min-height:30px;font-size:18px}
+@media(max-width:600px){.lesson-five .work-guide{width:72%;max-width:72%;min-height:150px!important}.lesson-five .work-guide img{width:65px;height:90px}.lesson-five .l5-palette{gap:8px}.lesson-five .l5-palette button{padding:8px!important;font-size:16px!important}}
+.lesson-five .world-sign strong{font-size:clamp(10px,1.1vw,16px)!important;white-space:nowrap}
+/* Lesson 5: label the C key before the child responds, including the welcome piano. */
+.lesson-five [data-lg-key="60"]{position:relative}
+.lesson-five [data-lg-key="60"]>span{visibility:hidden}
+.lesson-five [data-lg-key="60"]::after{content:'도';position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:clamp(22px,2.5vw,32px);font-weight:700;color:#49372e;pointer-events:none}
+.lesson-five .l5-progress{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px auto 8px;max-width:580px}
+.lesson-five .l5-progress [data-progress]{font-size:clamp(24px,3vw,36px);font-weight:800;min-width:100px;margin:0;color:#49372e}
+.lesson-five .l5-progress progress{width:65%;height:28px;accent-color:#ed4699}
+.lesson-five .l5-picture{max-width:1000px;margin:auto;text-align:center}
+.lesson-five .l5-picture-slot{margin:12px auto;width:clamp(180px,30vw,330px);min-height:120px;border:4px dashed #c2a17d;border-radius:20px;background:#f7f1df;font-size:72px;color:#4c7969}
+.lesson-five .l5-picture-slot svg{width:100%;max-height:210px}
+.lesson-five .l5-picture-choices{display:flex;gap:20px;justify-content:center}
+.lesson-five .l5-picture-choices button{width:30%;padding:12px;background:#fff9ee;border:3px solid #bd9972;border-radius:20px}
+.lesson-five .l5-picture-choices svg{width:100%;display:block}
+.lesson-five .l5-try-again{outline:5px solid #e9a55a}
+.lesson-five .work-recap{width:100%;max-width:1100px;margin:auto;padding:25px 0}
+.lesson-five .work-recap>div{width:100%}
+.lesson-five .work-recap .lg-keyboard{width:min(100%,1000px)!important;max-width:1000px!important;min-height:240px}
+.lesson-five .work-recap .lg-white{min-height:240px}
+.lesson-five .l5-recap-finish{display:block;margin:24px auto;padding:18px 45px;background:#4c806f;color:white;border-radius:24px;font-size:26px}
+
+#lessonWork.lesson-five .work-play-surface .l5-recap-finish{display:block;min-width:260px;min-height:82px;margin:26px auto 34px;padding:20px 48px;border:3px solid #2c6253;border-radius:28px;background:linear-gradient(#66aa8c,#397762);color:#fffaf0;font-size:clamp(28px,3vw,36px);font-weight:800;text-shadow:0 2px 1px #245643;box-shadow:0 8px 0 #285b49,0 12px 22px #396d5333;cursor:pointer;animation:l5-remember-glow 2.4s ease-in-out infinite}
+#lessonWork.lesson-five .l5-recap-finish::before{content:'✓';display:inline-block;margin-right:14px;color:#fff1ad}
+#lessonWork.lesson-five .l5-recap-finish:active{transform:translateY(5px);box-shadow:0 3px 0 #285b49;animation:none}
+#lessonWork.lesson-five .l5-recap-finish:focus-visible{outline:5px solid #ffdb79;outline-offset:6px}
+@keyframes l5-remember-glow{50%{box-shadow:0 8px 0 #285b49,0 0 0 8px #ffdc7340,0 0 28px #ffe59999}}
+@media(prefers-reduced-motion:reduce){#lessonWork.lesson-five .l5-recap-finish{animation:none}}

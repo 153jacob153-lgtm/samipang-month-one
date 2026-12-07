@@ -1,0 +1,17 @@
+/* Work-only scene and prop system. Frozen routes do not load this file. */
+(function(root){'use strict';
+const lesson=Number(new URLSearchParams(location.search).get('lesson'));if(lesson<2||lesson>160)return;
+const world=document.getElementById('lessonWork');let scene=null,sign=null;
+function layoutBrand(){if(!scene||!sign)return;const w=world.clientWidth,ratio=scene.height/scene.width,logo=scene.logo;
+ const size=w*logo.width;Object.assign(sign.style,{left:(w*logo.x)+'px',top:(w*ratio*logo.y)+'px',width:size+'px',height:size+'px'});
+ sign.style.setProperty('--sign-font',Math.max(12,Math.min(22,size*.095))+'px');
+}
+const ready=(async()=>{const response=await fetch('/samipang-month-one/frozen/002/approved-20261121-v1/lesson-work-worlds.json');if(!response.ok)throw Error('Scene map missing');const data=await response.json(),placement=data.lessons.find(x=>x.lesson===lesson);scene=data.scenes[placement.scene];if(!scene)throw Error('Scene missing');
+ const image=new Image();image.src=scene.src;await image.decode();scene.width=image.naturalWidth;scene.height=image.naturalHeight;
+ world.classList.add('world-designed');world.dataset.scene=scene.id;world.dataset.frame=scene.frame;world.dataset.ui=placement.uiVariant;world.style.backgroundImage='url("'+scene.src+'")';world.style.setProperty('--scene-accent',scene.accent);
+ const brand=world.querySelector('.work-brand');sign=document.createElement('div');sign.className='world-sign '+scene.logo.style;sign.setAttribute('aria-label','153셀라음악학원 간판');brand.removeAttribute('style');const ink=document.createElement('span');ink.className='world-logo-ink';ink.append(brand);sign.append(ink);const label=document.createElement('strong');label.textContent=data.brandText;sign.append(label);world.prepend(sign);layoutBrand();
+ const begin=document.getElementById('begin');if(lesson!==2&&!begin.hidden){const r=await (await fetch('/samipang-month-one/frozen/002/approved-20261121-v1/lesson-work-data/'+lesson+'.json')).json();if(begin.hidden)return;const card=document.createElement('div');card.className='world-welcome';const actor=document.createElement('img');actor.src='/samipang-month-one/frozen/002/approved-20261121-v1/assets/comic-hd/'+r.character+'-062.png';actor.alt={ilo:'일오',sami:'삼이',sella:'셀라'}[r.character];const prop=document.createElement('div');prop.className='world-welcome-prop';const concept=root.SellaTheoryContent.content(lesson);prop.innerHTML=root.SellaTheoryComic.artwork(concept,'explain');if(r.mode==='fingerbridge'){prop.innerHTML=root.SellaLearningGames.art.handArt(concept.visual.q.hand);}else{const mainProp=prop.firstElementChild;if(mainProp)prop.replaceChildren(mainProp);}prop.querySelectorAll('button').forEach(b=>{b.disabled=true;b.tabIndex=-1;});card.append(actor,prop);begin.before(card);begin.textContent=({notebuild:'음표 공방으로!',restvalue:'소리와 쉼을 만나자!',staffspace:'줄과 칸을 찾아보자!',staffnote:'음표 친구를 찾아보자!',fingerbridge:'건반 친구에게 배달하자!',cleftrace:'음자리표 길을 그려보자!',keyanchor:'건반을 탐험하자!',solfege:'소리 길을 따라가자!'})[r.mode]||'함께 시작하자!';begin.addEventListener('click',()=>card.remove(),{once:true});}
+ root.SellaWorldDesignEvidence={lesson,scene:scene.id,logo:true,brandText:data.brandText,placement};return true;
+})().catch(error=>{console.warn('Scene preparation:',error.message);return false;}).finally(()=>{document.getElementById('begin').disabled=false;});
+root.SellaLessonWorld={ready,layoutBrand};if(root.ResizeObserver)new ResizeObserver(layoutBrand).observe(world);
+})(window);

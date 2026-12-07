@@ -1,0 +1,33 @@
+/* Lesson 6 only: names stay above the hand and aligned to their keys. */
+.lesson-six .lg-keyboard{overflow:visible!important;margin-top:56px!important}
+.lesson-six .lg-white{position:relative}
+.lesson-six .lg-white>span{position:absolute!important;top:-48px!important;bottom:auto!important;left:0;right:0;text-align:center;font-size:clamp(20px,2.6vw,30px)!important;font-weight:800;color:#45382e;background:#fff9e9;border-radius:10px;padding:4px 0;z-index:6;pointer-events:none}
+.lesson-six .lg-hand-stage{padding-top:46px!important;height:300px!important;max-width:680px!important;width:min(680px,100%)!important}
+.lesson-six .lg-hand-stage .lg-hand{top:72px!important}
+.lesson-six .work-intro .tc-pianoboard{padding-top:45px}
+.lesson-six .work-intro .lg-hand{top:75px}
+.lesson-six .tc-handboard{margin:45px auto 0!important;height:365px!important;max-width:560px!important;position:relative}
+.lesson-six .tc-handboard .lg-keyboard{width:100%;margin-top:0!important}
+.lesson-six .tc-handboard+.tc-hint{position:static!important;margin:12px auto!important}
+.lesson-six .tc-handboard .lg-hand{top:44px!important}
+.lesson-six .tc-handboard [data-lg-group],.lesson-six .lg-hand-stage [data-lg-group]{display:none!important}
+.lesson-six .lg-hand-stage{height:430px!important;padding-top:0!important;max-width:560px!important}
+.lesson-six .lg-hand-stage .lg-hand{top:48px!important}
+.lesson-six .lg-white>span{opacity:1!important}
+
+.lesson-six .lg-white:disabled{opacity:1!important}
+.lesson-six .lg-white>span:empty{display:none!important}
+.lesson-six .work-recap{width:100%;padding:0}
+.lesson-six .work-recap>div{width:100%}
+#lessonWork.lesson-six .l5-recap-finish{display:block;margin:22px auto;padding:18px 48px;background:#487e6b;color:white;border:3px solid #315c4e;box-shadow:0 7px 0 #315c4e,0 0 18px #f5d974;font-size:28px;font-weight:800}
+.lesson-six .l6-finger-picture{position:relative;height:280px;width:300px;margin:0 auto}
+.lesson-six .l6-finger-picture .lg-hand{position:static;transform:none;width:100%;height:100%}
+.lesson-six .l6-choice-row{display:flex;justify-content:center;gap:32px;margin:16px auto}
+#lessonWork.lesson-six .l6-choice-row button{font-size:36px;font-weight:800;min-width:120px;min-height:80px}
+.lesson-six .l6-choice-row button span{display:block;font-size:22px}
+.lesson-six .l6-show-finger circle{stroke:#e6ff32;stroke-width:9;filter:drop-shadow(0 0 7px #f4ed57)}
+.lesson-six .l6-guided .lg-hand-stage{height:365px!important;margin-top:60px}
+.lesson-six .l6-guided .lg-hand-stage .lg-hand{top:40px!important}
+/* Keep the illustrated thumb on its white key, not below a short keyboard. */
+.lesson-six .lg-hand-stage .lg-keyboard{height:215px!important;min-height:215px!important}
+.lesson-six .lg-hand-stage .lg-black{height:125px!important}

@@ -1,0 +1,62 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>삼이팡 설명과 음악 놀이</title><style>body{background:#fff5df;color:#49392b;font: bold 1.2rem system-ui;text-align:center;margin:1rem}nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}a{background:#396854;color:white;padding:.8rem;border-radius:1rem;text-decoration:none}video{width:min(100%,920px);max-height:75vh;background:#251f1a;border-radius:1rem}</style><main><h1>삼이팡 음악 놀이</h1><nav></nav><section hidden><h2></h2><video controls playsinline preload="metadata"></video><p aria-live="polite"></p></section></main><script>
+const titles=['검은건반 두 개 찾기','도·레·미 올라가기','미·레·도 내려오기','오선의 줄과 칸','두 검은건반 옆 도','오른손 엄지와 검지'];
+const nav=document.querySelector('nav'), section=document.querySelector('section'), video=document.querySelector('video');
+const params=new URLSearchParams(location.search);
+const n=Number(params.get('lesson'));
+const seriesVersion=params.get('v');
+const revisedSeries=seriesVersion==='review40-series-v2';
+const monthOne=seriesVersion==='month-one';
+const gameReview=monthOne || seriesVersion==='review40-game';
+const series=gameReview || revisedSeries || seriesVersion==='review40-series-v1';
+if(series) titles.push('4분음표 만들기','한 박 쉬어요','다른 자리의 줄과 칸','미·레·도와 소리 탐정');
+if(monthOne){titles[7]='왼손 손가락 번호';titles.push('검은건반 세 개 묶음','세 검은건반 옆 파');}
+const addition=monthOne && [8,11,12].includes(n);
+const version=params.get('v');
+const actingReview=version==='review40-acting-v2' && n===1;
+const review40=series || actingReview || (version==='review40-v1' && (n===1 || n===4));
+titles.forEach((title,i)=>{const link=document.createElement('a');link.href='?lesson='+(i+1)+(series?'&v='+seriesVersion:'');link.textContent=(i+1)+'차시 '+title;nav.append(link)});
+if(Number.isInteger(n) && n>=1 && n<=titles.length){
+  nav.hidden=true;
+  nav.style.display='none';
+  section.hidden=false;
+  document.querySelector('h2').textContent=titles[n-1];
+  const message=document.querySelector('p');
+  const playPrompt=()=>{ message.textContent='▶ 버튼을 눌러 설명을 들어 보세요.'; };
+  const game=(addition && n===11?'review-stages/lesson-11.html':n<=5?'review-stages/lesson-'+n+'.html':'lesson-work.html')+'?lesson='+n+(series&&n>=6?'&stageReview=1':'')+(monthOne?'&course=month-one':'');
+  const staffSong = {title:'줄 위에 콕, 칸 사이 쏙', file:'staff-lines-spaces-v6.mp4'};
+  const song = gameReview && ({4:staffSong, 5:{title:'둘둘도', file:'dulduldo-v1.mp4'}, 9:staffSong})[n];
+  let musicVideo = Boolean(song);
+  const explanation = addition ? 'assets/month-one/'+n+'.mp4?v=paired3' : 'assets/explain-game-review/'+n+'.mp4?v='+(n===10?'ending2':n===6?'speech1207':'mouth1207');
+  if(gameReview && n===10){
+    const style=document.createElement('style');
+    style.textContent='@view-transition{navigation:auto} ::view-transition-group(root){animation-duration:.45s} @media(prefers-reduced-motion:reduce){::view-transition-group(root){animation-duration:0s}}';
+    document.head.append(style);
+  }
+  video.onended=async()=>{
+    if(musicVideo){
+      musicVideo=false;
+      document.querySelector('h2').textContent=titles[n-1];
+      video.src=explanation;
+      await video.play().catch(playPrompt);
+      return;
+    }
+    if(!gameReview||n===1)return location.assign(game);
+    if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});
+    if(n===10)return location.assign(game+'&fromExplain=1');
+    await section.animate([{opacity:1},{opacity:0}],300).finished;
+    location.assign(game+'&fromExplain=1');
+  };
+  video.onerror=()=>{ message.textContent='영상을 불러오지 못했어요. 새로고침해 주세요.'; };
+  video.onplaying=()=>{ message.textContent=''; };
+  if(gameReview) video.src=musicVideo?'assets/music-video/'+song.file:explanation;
+  else if(series) video.src=(revisedSeries?'assets/explain-10-review-v2/':'assets/explain-10-review/')+n+'.mp4';
+  else if(actingReview) video.src='assets/explain-40-review/1-acting-v2.mp4';
+  else if(review40) video.src='assets/explain-40-review/'+n+'.mp4?v=1';
+  else video.src='assets/explain-current/'+n+'.mp4?v=acting2';
+  if(musicVideo){
+    document.querySelector('h2').textContent=n+'차시 · '+song.title+' 뮤직비디오';
+    message.textContent='▶를 눌러 '+song.title+' 뮤직비디오를 함께 봐요.';
+  }else if(review40) playPrompt();
+  else video.play().catch(playPrompt);
+}
+</script></html>

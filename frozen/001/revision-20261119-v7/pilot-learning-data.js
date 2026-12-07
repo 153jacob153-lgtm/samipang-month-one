@@ -1,0 +1,2 @@
+/* Generated from learning-course.js + learning-games.js. Do not hand-edit. */
+window.PilotLearningData={"1":{"mode":"keyanchor","group":2,"pool":[],"sequence":[],"names":{}},"2":{"mode":"solfege","group":null,"pool":[60,62,64],"sequence":[60,62,64],"names":{"60":"도","62":"레","64":"미"}},"3":{"mode":"solfege","group":null,"pool":[60,62,64],"sequence":[64,62,60],"names":{"60":"도","62":"레","64":"미"}}};

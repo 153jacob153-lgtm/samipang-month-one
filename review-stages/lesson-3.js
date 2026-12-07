@@ -1,0 +1,98 @@
+/* Isolated work route: no production progress writes or frozen-version changes. */
+(function(root){'use strict';
+const guidance={"L002-start": "안녕! 삼이와 소리 계단에서 놀자. 오늘은 도, 레, 미를 차례로 누르며 소리가 높아지는 걸 알아볼 거야.", "L003-start": "삼이와 다시 만나서 반가워! 오늘은 미, 레, 도를 차례로 누르며 소리가 낮아지는 걸 알아볼 거야.", "L023-demo": "삼이가 건반을 치는 걸 시범 보여 줄 테니 따라 해 봐! 먼저 삼이가 누르는 건반을 보고 소리를 들어 봐.", "L002-yourturn": "이제 네 차례야! 도부터 레, 미까지 차례로 눌러 봐. 네가 누르는 건반으로 삼이도 함께 갈게!", "L003-yourturn": "이제 네 차례야! 미부터 레, 도까지 차례로 눌러 봐. 네가 누르는 건반으로 삼이도 함께 갈게!", "L002-summary": "오늘은 도, 레, 미를 배웠어. 도에서 오른쪽 흰건반을 차례로 누르면 레, 미! 소리가 점점 높아져. 네가 직접 잘 눌렀어!", "L003-summary": "오늘은 미, 레, 도를 배웠어. 미에서 왼쪽 흰건반을 차례로 누르면 레, 도! 소리가 점점 낮아져. 네가 직접 잘 눌렀어!"};
+const number=Number(new URLSearchParams(location.search).get('lesson'));
+if(number===2){location.replace('/samipang-month-one/frozen/002/approved-20261121-v1/index.html');return;}
+if(number===1){location.replace('/samipang-month-one/frozen/001/revision-20261119-v7/index.html');return;}
+const host=document.getElementById('playArea'),message=document.getElementById('workMessage'),retry=document.getElementById('retryVoice'),begin=document.getElementById('begin');
+let paused=false,pendingStage=null,lastChannel='voice';let row,game=null,epoch=0,stage=-1,feedbackAudio=null,feedbackResolve=null;
+function showSpeaker(role,text){document.getElementById('workFriend').src='/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/'+role+'-001.png';document.getElementById('workFriend').alt={ilo:'일오',sami:'삼이',sella:'셀라'}[role];document.getElementById('workSpeech').textContent=text;}
+const say=async(text,options={})=>{
+ const role=options.character||'sami';lastChannel='voice';showSpeaker(role,text);const own=epoch,ok=await root.SellaReview160Audio.say(text,options);
+ if(own!==epoch)return false;
+ if(!ok){message.textContent='안내 음성을 준비하고 있어요.';retry.hidden=false;retry.onclick=()=>enter(stage);}
+ return ok;
+};
+root.SellaSoloGuide={say,cancel:()=>root.SellaReview160Audio.cancel()};
+function clip(src){return new Promise(resolve=>{feedbackResolve=resolve;const a=feedbackAudio=new Audio(src);a.onended=()=>{feedbackResolve=null;resolve(true);};a.onerror=()=>{feedbackResolve=null;resolve(false);};if(!paused)a.play().catch(()=>{feedbackResolve=null;resolve(false);});});}
+root.SellaWorkFeedback={
+ touch(button,withSound=true){button?.classList.add('work-pressed');setTimeout(()=>button?.classList.remove('work-pressed'),180);if(withSound)root.SellaAudio.effect('flip',{channel:'work-touch'});},
+ async praise(bark=false){const own=epoch;lastChannel='feedback';showSpeaker('sami',bark?'멍멍! 잘했어!':'잘했어!');if(bark&&!await clip('/samipang-month-one/frozen/003/approved-20261121-v1/assets/audio/lesson-007-approved-v3/barks-2.wav'))return false;if(own!==epoch)return false;const ok=await clip('/samipang-month-one/frozen/003/approved-20261121-v1/assets/audio/lesson-001-final-20261119/card-praise.mp3');if(!ok){message.textContent='칭찬 음성을 다시 준비하고 있어요.';retry.hidden=false;retry.onclick=()=>enter(stage);}return ok&&own===epoch;}
+};
+function moveSami(key){if(![2,3].includes(number))return;const intro=host.querySelector('.l2-demo'),keyboard=key.closest('.lg-keyboard');if(!keyboard)return;let sami=intro?.querySelector('.l2-sami');let parent=intro;if(!sami){parent=keyboard;sami=keyboard.querySelector('.work-key-companion');if(!sami){sami=document.createElement('img');sami.src='/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-062.png';sami.alt='함께 건반을 누르는 삼이';sami.className='work-key-companion';keyboard.append(sami);}}const k=key.getBoundingClientRect(),r=parent.getBoundingClientRect();sami.style.left=(k.left-r.left-parent.clientLeft+k.width/2-sami.getBoundingClientRect().width/2)+'px';sami.dataset.samiNote=key.dataset.lgKey;sami.classList.remove('sami-key-hop');void sami.offsetWidth;sami.classList.add('sami-key-hop');}
+host.addEventListener('click',event=>{const key=event.target.closest('[data-lg-key]');if(key&&!key.disabled&&!paused)moveSami(key);},true);
+const wait=ms=>new Promise(resolve=>root.SellaWorkClock.set(resolve,ms));
+function stop(){epoch++;game?.destroy();game=null;root.SellaReview160Audio.cancel();feedbackAudio?.pause();feedbackResolve?.(false);feedbackResolve=null;root.SellaAudio.stop('learning');root.SellaAudio.stop('diversity');}
+const refreshReview = window.mountReviewStageNav(5, () => stage, next => { if(!paused && row)enter(next); });
+async function enter(next){
+ if(paused){pendingStage=next;return;}
+ stop();stage=next;refreshReview();const own=epoch;host.replaceChildren();delete host.dataset.participation;delete host.dataset.participationStep;message.textContent='';retry.hidden=true;
+ if(stage===0&&[2,3].includes(number)){
+  host.innerHTML='<div class="l2-demo"><img class="l2-sami" src="/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-062.png" alt="시범을 보여 주는 삼이"><div class="l2-instrument">'+root.SellaWorkLearning.art.piano(60,true)+'</div></div>';
+  host.querySelectorAll('button').forEach(b=>b.disabled=true);host.querySelectorAll('[data-lg-group]').forEach(b=>b.hidden=true);
+  const sequence=number===2?[60,62,64]:[64,62,60],labels=number===2?['도','레','미']:['미','레','도'];
+  if(new URLSearchParams(location.search).get('fromExplain')!=='1' && (!await say(guidance['L00'+number+'-start'],{character:'sami'})||own!==epoch))return;
+  if(!await say(guidance['L023-demo'],{character:'sami'})||own!==epoch)return;
+  showSpeaker('sami',labels.join(' · ')+' — 삼이와 함께 들어 봐!');
+  for(const note of sequence){if(own!==epoch)return;const key=host.querySelector('[data-lg-key="'+note+'"]');key?.classList.add('lg-lit','l2-demo-key');if(key){const k=key.getBoundingClientRect(),d=host.querySelector('.l2-demo').getBoundingClientRect(),sami=host.querySelector('.l2-sami');sami.style.left=(k.left-d.left-host.querySelector('.l2-demo').clientLeft+k.width/2-sami.getBoundingClientRect().width/2)+'px';}host.querySelector('.l2-sami')?.classList.add('l2-playing');root.SellaAudio.tone(note,.85,'piano',{channel:'learning'});await wait(1000);key?.classList.remove('lg-lit','l2-demo-key');host.querySelector('.l2-sami')?.classList.remove('l2-playing');await wait(600);}
+  if(own!==epoch)return;
+  // The invitation to act belongs to an interactive piano, never a timed cutaway.
+  let instruction=Promise.resolve(true),step=0,locked=false;const keys=[...host.querySelectorAll('[data-lg-key]')];
+  const invite=()=>{host.dataset.participation='waiting';keys.forEach(b=>b.disabled=false);showSpeaker('sami',step===0?labels[0]+'부터 직접 눌러 봐!':'다음 건반은 뭐지? '+labels[step]+'를 눌러 봐!');};
+  keys.forEach(button=>button.onclick=async()=>{if(locked||paused||own!==epoch)return;const note=Number(button.dataset.lgKey);root.SellaWorkFeedback.touch(button,false);root.SellaAudio.tone(note,.85,'piano',{channel:'learning'});button.classList.add('lg-lit');root.SellaWorkClock.set(()=>button.classList.remove('lg-lit'),650);if(note!==sequence[step]){message.textContent='괜찮아! '+labels[step]+'를 찾아 눌러 봐.';return;}message.textContent='';step++;host.dataset.participationStep=String(step);if(step<3){invite();return;}locked=true;keys.forEach(b=>b.disabled=true);host.dataset.participation='feedback';if(!await instruction||own!==epoch)return;await wait(850);if(own!==epoch)return;if(!await root.SellaWorkFeedback.praise()||own!==epoch)return;await wait(1000);if(own===epoch)enter(1);});
+  host.dataset.participationStep='0';invite();instruction=say(guidance['L00'+number+'-yourturn'],{character:'sami'});await instruction;return;
+ }
+ if(stage===0){
+  const art=root.SellaWorkLearning.art,q=root.SellaWorkLearning.question(row.material.params,0);
+  host.innerHTML='<div class="work-intro"><img alt="삼이" src="/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-001.png"><div data-theory-art></div><p data-theory-caption></p></div>';
+  const diagram=host.querySelector('[data-theory-art]');
+  if(['solfege','keyanchor'].includes(row.mode))diagram.innerHTML=art.piano(row.material.params.pool?.some(n=>n<60)?48:60,true);
+  else if(['staffnote','staffspace'].includes(row.mode))diagram.innerHTML=art.staff(q,row.mode==='staffspace');
+  // Note construction uses its actual question renderer in the next stage.
+  host.querySelectorAll('button').forEach(b=>b.disabled=true);
+  for(const cue of row.theory.filter(c=>['question','explain'].includes(c.kind))){diagram.innerHTML=root.SellaTheoryComic.artwork(root.SellaTheoryContent.content(number),cue.kind);diagram.querySelectorAll('button').forEach(b=>b.disabled=true);diagram.querySelectorAll('.tc-pin img').forEach(img=>img.src='/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-062.png');host.querySelector('.work-intro>img').src='/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/'+cue.speaker+'-001.png';host.querySelector('.work-intro>img').alt={ilo:'일오',sami:'삼이',sella:'셀라'}[cue.speaker];host.querySelector('[data-theory-caption]').textContent=cue.text;if(!await say(cue.text,{character:cue.speaker})||own!==epoch)return;}
+  if(own===epoch)enter(1);return;
+ }
+ if(stage===5){if([2,3].includes(number)){host.innerHTML='<div class="work-recap"><img src="/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-062.png" alt="삼이"><strong>'+ (number===2?'도 → 레 → 미 · 소리가 높아져요':'미 → 레 → 도 · 소리가 낮아져요')+'</strong></div>';if(!await say(guidance['L00'+number+'-summary'],{character:'sami'})||own!==epoch)return;await wait(1200);if(own!==epoch)return;}host.innerHTML='<div class="work-ending"><img src="/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-001.png" alt="삼이"><button disabled aria-disabled="true">삼이팡 월드로 날아가기!</button></div>';await say(row.guideTexts.finish,{character:'sami'});return;}
+ const done=async()=>{if([2,3].includes(number))await wait(1800);if(own===epoch)enter(stage+1);};
+ if(stage===2){root.SellaWorkGuides={trace:{text:row.guideTexts.trace}};game=root.SellaWorkDiversity.create(host,row.varied,done);}
+ else{const material=stage===1?row.material:stage===3?row.independent:row.recall;game=root.SellaWorkLearning.create(host,material,[{id:'work-preview'}],{onGoal:done});game.demo();}
+}
+begin.onclick=async()=>{begin.disabled=true;try{if([2,3].includes(number)){if(!await playWelcome()){begin.disabled=false;return;}begin.classList.remove('work-start-glow');}await root.SellaLessonWorld?.ready;if(!Number.isInteger(number)||number<2||number>160)throw Error('차시 번호를 확인해 주세요.');const r=await fetch('/samipang-month-one/frozen/003/approved-20261121-v1/lesson-work-data/'+number+'.json');if(!r.ok)throw Error('차시 자료를 준비하고 있어요.');row=await r.json();if([2,3].includes(number)){for(const m of [row.material,row.independent,row.recall]){m.params.workRevealNoteNames=true;m.params.workPace=1600;m.params.workImmediateResponse=true;m.params.comicIntro=true;}row.varied.workPace=1600;for(const m of [row.material,row.independent]){m.params.visit=1;m.params.workRounds=2;m.params.workDialogue={questions:number===2?['도 다음 계이름은 무엇인지 눌러 보자!','레 다음 계이름은 무엇인지 눌러 보자!']:['미 다음 내려가는 계이름은 무엇인지 눌러 보자!','레 다음 내려가는 계이름은 무엇인지 눌러 보자!'],answers:number===2?['맞아, 레야!','맞아, 미야!']:['맞아, 레야!','맞아, 도야!']};}row.independent.params.rule='우리 중요한 거니까 한 번 더 해 보자!';row.independent.params.workRuleSpeaker='sami';row.independent.params.workReviewSummary=number===2?'도, 레, 미! 순서대로 올라가는 계이름을 잘 기억해 줘!':'미, 레, 도! 순서대로 내려가는 계이름을 잘 기억해 줘!';if(number===2){row.recall.params.rule='지난 시간 배웠던 거 기억하지? 검은건반 두 개 묶음을 찾아 줘.';row.recall.params.instruction=row.recall.params.rule;row.recall.params.workRuleSpeaker='sami';}else{row.recall.params.visit=1;row.recall.params.workRounds=2;row.recall.params.workDialogue={questions:['도 다음 계이름은 무엇인지 눌러 보자!','레 다음 계이름은 무엇인지 눌러 보자!'],answers:['맞아, 레야!','맞아, 미야!']};row.recall.params.rule='우리 지난번 배웠던 올라가는 계이름 도, 레, 미를 한 번 해 보자!';row.recall.params.instruction=row.recall.params.rule;row.recall.params.workRuleSpeaker='sami';}document.querySelector('.l2-welcome')?.remove();}await root.SellaReview160Audio.ready;root.SellaAudio.unlock();begin.hidden=true;await enter(0);}catch(e){message.textContent=e.message;begin.disabled=false;}};
+if(number===2){document.getElementById('lessonWork').classList.add('lesson-two');showSpeaker('sami','소리 계단에서 도·레·미를 만나자!');const welcome=document.createElement('div');welcome.className='l2-welcome';welcome.innerHTML='<img class="l2-welcome-friend" src="/samipang-month-one/frozen/003/approved-20261121-v1/assets/comic-hd/sami-062.png" alt="반갑게 맞이하는 삼이"><div class="l2-welcome-music" aria-label="도 레 미 소리 계단"><span>도</span><span>레</span><span>미</span></div><p>삼이가 먼저 보여 줄게!</p>';begin.before(welcome);begin.textContent='삼이와 소리 계단으로!';}
+// A fresh mobile tab may block sound until a gesture; keep the invitation on screen.
+const welcomeText='함께 음악 놀이를 해 볼까? 소리 길을 따라가자! 버튼을 눌러 봐!';
+let welcomeHeard=false,welcomePending=null;
+function playWelcome(){
+ if(welcomeHeard)return Promise.resolve(true);
+ if(welcomePending)return welcomePending;
+ root.SellaAudio.unlock();
+ welcomePending=root.SellaReview160Audio.say(welcomeText,{character:'sami'}).then(ok=>{
+  welcomePending=null;welcomeHeard=ok;
+  if(stage<0)message.textContent=ok?'':'삼이를 톡 누르면 안내를 들을 수 있어요.';
+  return ok;
+ });return welcomePending;
+}
+if(new URLSearchParams(location.search).get('fromExplain')==='1' && number>=2 && number<=10){
+ welcomeHeard=true;
+ begin.textContent='놀이 시작';
+ root.SellaAudio.unlock();
+ begin.onclick();
+}else if([2,3].includes(number)){
+ showSpeaker('sami',welcomeText);begin.textContent='소리 길을 따라가자!';begin.classList.add('work-start-glow');
+ const friend=document.getElementById('workFriend');friend.tabIndex=0;friend.setAttribute('role','button');friend.setAttribute('aria-label','삼이의 시작 안내 듣기');
+ friend.addEventListener('click',()=>{if(stage<0)playWelcome();});
+ friend.addEventListener('keydown',e=>{if(stage<0&&['Enter',' '].includes(e.key)){e.preventDefault();playWelcome();}});
+ root.SellaReview160Audio.ready.then(()=>{if(stage<0&&!paused)playWelcome();});
+}
+root.SellaWorkSession={snapshot:()=>({lesson:number,stage,game:game?.snapshot?.(),phase:game?.playState,ready:game?.ready})};
+const rest=document.getElementById('workRest');
+document.getElementById('workRepeat').onclick=()=>{if(paused)return;if(lastChannel==='feedback'&&feedbackAudio){feedbackAudio.currentTime=0;feedbackAudio.play().catch(()=>{});}else root.SellaReview160Audio.replay();};
+document.getElementById('workPause').onclick=()=>{if(paused)return;paused=true;root.SellaWorkClock.pause();root.SellaAudio.stop('learning');root.SellaAudio.stop('diversity');host.inert=true;root.SellaReview160Audio.pause();feedbackAudio?.pause();rest.showModal();};
+document.getElementById('workResume').onclick=()=>{paused=false;root.SellaWorkClock.resume();host.inert=false;rest.close();root.SellaReview160Audio.resume();if(feedbackAudio&&!feedbackAudio.ended)feedbackAudio.play().catch(()=>{});if(pendingStage!==null){const next=pendingStage;pendingStage=null;enter(next);}};
+rest.addEventListener('cancel',e=>e.preventDefault());
+function placeLogo(){if(document.getElementById('lessonWork').classList.contains('world-designed')){root.SellaLessonWorld?.layoutBrand();return;}const world=document.getElementById('lessonWork'),r=world.getBoundingClientRect(),scale=Math.max(r.width/1440,r.height/810),brand=world.querySelector('.work-brand');Object.assign(brand.style,{left:((r.width-1440*scale)/2+1110*scale)+'px',top:((r.height-810*scale)/2+149*scale)+'px',width:(230*scale)+'px',height:(230*scale)+'px'});}
+if(root.ResizeObserver)new ResizeObserver(placeLogo).observe(document.getElementById('lessonWork'));placeLogo();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stage>=0&&!paused)document.getElementById('workPause').click();});
+root.addEventListener('pagehide',stop);
+})(window);
