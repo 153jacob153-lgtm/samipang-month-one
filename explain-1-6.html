@@ -24,7 +24,8 @@ if(Number.isInteger(n) && n>=1 && n<=titles.length){
   const playPrompt=()=>{ message.textContent='▶ 버튼을 눌러 설명을 들어 보세요.'; };
   const game=(addition && n===11?'review-stages/lesson-11.html':n<=5?'review-stages/lesson-'+n+'.html':'lesson-work.html')+'?lesson='+n+(series&&n>=6?'&stageReview=1':'')+(monthOne?'&course=month-one':'');
   const staffSong = {title:'줄 위에 콕, 칸 사이 쏙', file:'staff-lines-spaces-v6.mp4'};
-  const song = gameReview && ({4:staffSong, 5:{title:'둘둘도', file:'dulduldo-v1.mp4'}, 9:staffSong})[n];
+  const fingerSong = {title:'엄지부터 12345', file:'thumb-12345-v1.mp4'};
+  const song = gameReview && ({4:staffSong, 5:{title:'둘둘도', file:'dulduldo-v1.mp4'}, 6:fingerSong, 8:fingerSong, 9:staffSong})[n];
   let musicVideo = Boolean(song);
   const explanation = addition ? 'assets/month-one/'+n+'.mp4?v=paired3' : 'assets/explain-game-review/'+n+'.mp4?v='+(n===10?'ending2':n===6?'speech1207':'mouth1207');
   if(gameReview && n===10){
