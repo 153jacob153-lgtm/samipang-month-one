@@ -33,3 +33,16 @@ li a::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-g
 li a strong{align-self:flex-start;padding:2px 8px;background:#286250;color:#fffcef;border-radius:9px}
 li a:hover::before{filter:brightness(1.08)}
 @media(max-aspect-ratio:1/1),(max-height:480px){li a{justify-content:center;background:#fff4de}li a::before{inset:0 0 0 55%;background:linear-gradient(90deg,#fff4de,#fff4de55),var(--room) center/cover;opacity:.48}}
+
+.academy-wall{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(100%,190dvh);aspect-ratio:16/9;background:url(assets/lesson-worlds-20261119/finger-post.webp) center/100% 100% no-repeat;container-type:inline-size;pointer-events:none}
+.academy-sign,.academy-round{position:absolute;transform:translate(-50%,-50%)}
+.academy-sign{mix-blend-mode:multiply;left:53.6%;top:12.6%;display:flex;align-items:center;justify-content:center;gap:.2cqw;color:#482e1a;white-space:nowrap}
+.academy-sign img{width:6.8cqw;height:6.8cqw;object-fit:contain;mix-blend-mode:multiply}
+.academy-sign b{font:800 clamp(8px,1.9cqw,32px)/1.1 system-ui,sans-serif;letter-spacing:-.055em}
+.academy-round{left:89.4%;top:18.7%;width:15.2%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.academy-round img{width:129%;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+
+main>.academy-wall{display:none}
+main:has(#menu:not([hidden])){position:relative;overflow:hidden;align-items:start;padding-top:min(22vw,41.8dvh)}
+main:has(#menu:not([hidden]))>.academy-wall{display:block}
+#menu{position:relative;height:min(69dvh,calc(97dvh - min(22vw,41.8dvh)),720px)}
