@@ -33,6 +33,7 @@ window.Lesson1Journey = function ({document:doc,cues}) {
     }
     cues=Object.entries(overrides).map(([kind,[speaker,text,audio]])=>({kind,speaker,text,audio,audioId:kind})).concat(cues);
   }
+  cues.unshift({kind:'finish',speaker:'sami',text:'친구야, 오늘도 정말 잘했어!',audio:'/samipang-month-one/assets/audio/review160/REVIEW-ae86ba458f10175c.mp3',audioId:'finish'});
   doc.querySelector('#world').dataset.lesson='1';
   const $=s=>doc.querySelector(s), names={ilo:'일오',sami:'삼이',sella:'셀라'};
   // Anchor the unmodified transparent-looking line logo to the round frame in the cover-scaled room.
@@ -159,7 +160,7 @@ window.Lesson1Journey = function ({document:doc,cues}) {
     canvas.onpointercancel=canvas.onlostpointercapture=()=>{active=null;last=null;};
     $('#send-art').onclick=finishPainting;series(['again','paint-action'],()=>{});
   }
-  function finish(){$('#play').innerHTML=`<div class="finished-letter">${letter()} ${keyArt(targetGroup)}</div>`;say('finish',()=>{const t=now();durations[stage]+=(t-stageAt)/1000;stageAt=t;finished=true;log('complete');if(three){const jump=doc.createElement('button');jump.textContent='차시 목록으로 돌아가기';jump.onclick=()=>location.assign('/samipang-month-one/month-01-review.html?view=lessons');$('#play').append(jump);return;}$('#play').insertAdjacentHTML('beforeend','<button id="again" disabled aria-describedby="world-pending">차시 목록으로 돌아가기</button><p id="world-pending" role="status">월드가 열리면 함께 날아가요.</p>');});}
+  function finish(){$('#play').innerHTML=`<div class="finished-letter">${letter()} ${keyArt(targetGroup)}</div>`;say('finish',()=>{const t=now();durations[stage]+=(t-stageAt)/1000;stageAt=t;finished=true;log('complete');PilotCourse.finish($('#play'));});}
   function start(){sound?.unlock(["piano","wood"]);sound?.stop("lesson1-keys");stop();paused=false;finished=false;started=now();stageAt=started;pauseTotal=0;events.length=0;durations.fill(0);stage=0;openStage(0);}
   $('#repeat').onclick=()=>{if(paused||!replay)return;if(stage===2&&sequenceReplay){say('sequence',sequenceReplay);return;}const done=continuation||(()=>{});say(replay,done);};
   $('#pause').onclick=()=>{if(paused||!started||finished)return;paused=true;sound?.stop("lesson1-keys");sound?.stop("lesson1-touch");pauseAt=now();audio?.pause();clearTimeout(timer);timer=null;$('#rest').showModal();};

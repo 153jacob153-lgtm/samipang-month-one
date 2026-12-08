@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>삼이팡 설명과 음악 놀이</title><style>body{background:#fff5df;color:#49392b;font: bold 1.2rem system-ui;text-align:center;margin:1rem}nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}a{background:#396854;color:white;padding:.8rem;border-radius:1rem;text-decoration:none}video{width:min(100%,920px);max-height:75vh;background:#251f1a;border-radius:1rem}</style><main><h1>삼이팡 음악 놀이</h1><nav></nav><section hidden><h2></h2><video controls playsinline preload="metadata"></video><p aria-live="polite"></p></section></main><script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>삼이팡 설명과 음악 놀이</title><style>body{background:#fff5df;color:#49392b;font: bold 1.2rem system-ui;text-align:center;margin:1rem}nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}a{background:#396854;color:white;padding:.8rem;border-radius:1rem;text-decoration:none}video{width:min(100%,920px);max-height:75vh;background:#251f1a;border-radius:1rem}h1{display:none}main section{height:calc(100dvh - 2rem);display:flex;flex-direction:column;align-items:center}section[hidden]{display:none}h2{margin:.2em}video{min-height:0;flex:1;width:100%;max-height:none;object-fit:contain}p:empty{display:none}</style><main><h1>삼이팡 음악 놀이</h1><nav></nav><section hidden><h2></h2><video controls playsinline preload="metadata"></video><p aria-live="polite"></p></section></main><script>
 const titles=['검은건반 두 개 찾기','도·레·미 올라가기','미·레·도 내려오기','오선의 줄과 칸','두 검은건반 옆 도','오른손 엄지와 검지'];
 const nav=document.querySelector('nav'), section=document.querySelector('section'), video=document.querySelector('video');
 const params=new URLSearchParams(location.search);
@@ -22,7 +22,7 @@ if(Number.isInteger(n) && n>=1 && n<=titles.length){
   document.querySelector('h2').textContent=titles[n-1];
   const message=document.querySelector('p');
   const playPrompt=()=>{ message.textContent='▶ 버튼을 눌러 설명을 들어 보세요.'; };
-  const game=(addition && n===11?'review-stages/lesson-11.html':n<=5?'review-stages/lesson-'+n+'.html':'lesson-work.html')+'?lesson='+n+(series&&n>=6?'&stageReview=1':'')+(monthOne?'&course=month-one':'');
+  const game=(addition && n===11?'review-stages/lesson-11.html':n<=5?'review-stages/lesson-'+n+'.html':'lesson-work.html')+'?lesson='+n+(series&&n>=6?'&stageReview=1':'')+(monthOne?'&course=month-one&release=1208':'');
   const staffSong = {title:'줄 위에 콕, 칸 사이 쏙', file:'staff-lines-spaces-v6.mp4'};
   const fingerSong = {title:'엄지부터 12345', file:'thumb-12345-v1.mp4'};
   const song = gameReview && ({4:staffSong, 5:{title:'둘둘도', file:'dulduldo-v1.mp4'}, 6:fingerSong, 8:fingerSong, 9:staffSong})[n];
@@ -57,7 +57,9 @@ if(Number.isInteger(n) && n>=1 && n<=titles.length){
   if(musicVideo){
     document.querySelector('h2').textContent=n+'차시 · '+song.title+' 뮤직비디오';
     message.textContent='▶를 눌러 '+song.title+' 뮤직비디오를 함께 봐요.';
-  }else if(review40) playPrompt();
+  }
+  if(monthOne)video.play().catch(playPrompt);
+  else if(review40) playPrompt();
   else video.play().catch(playPrompt);
 }
 </script></html>

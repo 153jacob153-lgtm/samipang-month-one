@@ -91,12 +91,12 @@ window.mountMonthOneStage = async function (lesson, stage, host, {voice, wait, a
     finish.disabled=false;
     finish.onclick=async()=>{
       panel.className='work-ending';
-      panel.innerHTML='<img src="/samipang-month-one/assets/comic-hd/sami-001.png" alt="삼이"><button disabled>차시 목록으로 돌아가기</button>';
-      await voice('sami','오늘도 정말 잘했어! 삼이팡 월드로 날아가자! 밑에 버튼을 클릭해 봐!','/samipang-month-one/review-stages/lesson-4-audio/world.mp3');
+      panel.innerHTML='<img src="/samipang-month-one/assets/comic-hd/sami-001.png" alt="삼이"><button disabled>다음 차시로 가자!</button>';
+      if(lesson===12)panel.querySelector('button').textContent='한 달 놀이 완료! 차시 목록으로';
+      await voice('sami','친구야, 오늘도 정말 잘했어!','/samipang-month-one/assets/audio/review160/REVIEW-ae86ba458f10175c.mp3');
       if (!active()) return;
       const button=panel.querySelector('button');
-      button.disabled=false;
-      button.onclick=()=>location.assign('/samipang-month-one/month-01-review.html?view=lessons');
+      PilotCourse.finish(panel,button);
     };
     return;
   }

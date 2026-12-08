@@ -142,12 +142,8 @@ async function enter(next){
     const finished=await root.playTenFreePiano(host,{say,wait,active:()=>own===epoch});
     if(!finished||own!==epoch)return;
   }
-  if(number>=5&&number<=10){host.querySelectorAll('.tc-invitation').forEach(e=>e.remove());const finish=document.createElement('button');finish.textContent='기억했어!';finish.className='l5-recap-finish';host.append(finish);const remembered=new Promise(resolve=>{finish.onclick=()=>{root.SellaWorkFeedback.touch(finish);finish.disabled=true;resolve();};});await say('기억했으면, 기억했어 버튼을 눌러 줘!',{character:'sami'});if(own!==epoch)return;await remembered;}else await wait(1600);if(own!==epoch)return;}if([2,3].includes(number)){host.innerHTML='<div class="work-recap"><img src="/samipang-month-one/assets/comic-hd/sami-062.png" alt="삼이"><strong>'+ (number===2?'도 → 레 → 미 · 소리가 높아져요':'미 → 레 → 도 · 소리가 낮아져요')+'</strong></div>';if(!await say(guidance['L00'+number+'-summary'],{character:'sami'})||own!==epoch)return;await wait(1200);if(own!==epoch)return;}host.innerHTML='<div class="work-ending"><img src="/samipang-month-one/assets/comic-hd/sami-001.png" alt="삼이"><button disabled aria-disabled="true">차시 목록으로 돌아가기</button></div>';const heard=await say(row.guideTexts.finish,{character:'sami'});
-  if(number===10&&heard&&own===epoch){
-    const world=host.querySelector('.work-ending button');
-    world.disabled=false;world.removeAttribute('aria-disabled');
-    world.onclick=()=>location.assign('/samipang-month-one/month-01-review.html?view=lessons');
-  }
+  if(number>=5&&number<=10){host.querySelectorAll('.tc-invitation').forEach(e=>e.remove());const finish=document.createElement('button');finish.textContent='기억했어!';finish.className='l5-recap-finish';host.append(finish);const remembered=new Promise(resolve=>{finish.onclick=()=>{root.SellaWorkFeedback.touch(finish);finish.disabled=true;resolve();};});await say('기억했으면, 기억했어 버튼을 눌러 줘!',{character:'sami'});if(own!==epoch)return;await remembered;}else await wait(1600);if(own!==epoch)return;}if([2,3].includes(number)){host.innerHTML='<div class="work-recap"><img src="/samipang-month-one/assets/comic-hd/sami-062.png" alt="삼이"><strong>'+ (number===2?'도 → 레 → 미 · 소리가 높아져요':'미 → 레 → 도 · 소리가 낮아져요')+'</strong></div>';if(!await say(guidance['L00'+number+'-summary'],{character:'sami'})||own!==epoch)return;await wait(1200);if(own!==epoch)return;}host.innerHTML='<div class="work-ending"><img src="/samipang-month-one/assets/comic-hd/sami-001.png" alt="삼이"><button disabled aria-disabled="true">다음 차시로 가자!</button></div>';await say('친구야, 오늘도 정말 잘했어!',{character:'sami'});
+  if(own===epoch)PilotCourse.finish(host.querySelector('.work-ending'),host.querySelector('.work-ending button'));
   return;}
  if([7,8].includes(number)&&stage===4){
   host.innerHTML=number===8?root.SellaSevenBeat.card():'<div style="width:min(80%,420px);margin:auto">'+root.SellaWorkLearning.art.handArt('right')+'</div>';
