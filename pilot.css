@@ -20,3 +20,16 @@ li a strong{color:#236451;font-size:.82em}li a:hover,li a:focus-visible{backgrou
 iframe{position:absolute;top:50%;left:50%;border:0;transform-origin:center;background:#fff5e1}
 #home{position:absolute;right:8px;top:5px;padding:4px 11px;font-size:13px;z-index:1}
 @media(max-aspect-ratio:1/1){ol{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(6,1fr)}}
+/* Each lesson opens onto the illustrated room used for its kind of music play. */
+li:nth-child(1),li:nth-child(11){--room:url(assets/lesson-worlds-20261119/finger-post-preview.webp)}
+li:nth-child(2),li:nth-child(3){--room:url(assets/lesson-worlds-20261119/melody-stairs-preview.webp)}
+li:nth-child(4),li:nth-child(9){--room:url(assets/lesson-worlds-20261119/sound-garden-preview.webp)}
+li:nth-child(5),li:nth-child(12){--room:url(assets/lesson-worlds-20261119/art-studio-preview.webp)}
+li:nth-child(6),li:nth-child(8){--room:url(assets/lesson-worlds-20261119/piano-workshop-preview.webp)}
+li:nth-child(7){--room:url(assets/lesson-worlds-20261119/noteworkshop-preview.webp)}
+li:nth-child(10){--room:url(assets/lesson-worlds-20261119/echo-pavilion-preview.webp)}
+li a{position:relative;isolation:isolate;overflow:hidden;justify-content:flex-end;padding-bottom:clamp(6px,1.4vmin,14px)}
+li a::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#fff4de 20%,#fff4deee 40%,#fff4de00 76%),var(--room) center 44%/cover;transition:filter .18s}
+li a strong{align-self:flex-start;padding:2px 8px;background:#286250;color:#fffcef;border-radius:9px}
+li a:hover::before{filter:brightness(1.08)}
+@media(max-aspect-ratio:1/1),(max-height:480px){li a{justify-content:center;background:#fff4de}li a::before{inset:0 0 0 55%;background:linear-gradient(90deg,#fff4de,#fff4de55),var(--room) center/cover;opacity:.48}}
